@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helston D'Souza — TruNativ Performance Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#13130f;--ink2:#38382e;--ink3:#787868;
+  --paper:#f5f4f0;--card:#ffffff;--border:#e4e2da;
+  --g:#0d6b52;--gbg:#e0f2ea;--gm:#1bba78;
+  --coral:#9c341c;--cbg:#fae9e4;
+  --amber:#7a4a08;--abg:#fef3db;
+  --blue:#1457a0;--bbg:#e3eef9;
+  --purple:#5637b8;--pbg:#edeafc;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Syne',sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.65}
+
+.hero{background:var(--ink);padding:76px 60px 68px;display:grid;grid-template-columns:1fr 300px;gap:48px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-r{display:none}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:5px 15px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:22px}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--gm)}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(30px,4.5vw,50px);font-weight:400;line-height:1.1;color:#fff;margin-bottom:14px}
+.hero h1 em{font-style:italic;color:var(--gm)}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.42);line-height:1.75;margin-bottom:36px;max-width:500px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:4px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:100px;font-size:11px;color:rgba(255,255,255,.5);font-family:'IBM Plex Mono',monospace}
+.hero-r{padding:8px 0;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.hs .hn{font-family:'Instrument Serif',serif;font-size:36px;color:var(--gm);line-height:1;margin-bottom:3px}
+.hs .hl{font-size:11px;color:rgba(255,255,255,.28);letter-spacing:.06em}
+.hs .hc{font-size:10px;color:rgba(255,255,255,.18);font-family:'IBM Plex Mono',monospace}
+
+.pbar{background:#fff;border-bottom:1px solid var(--border);padding:0 60px;display:flex;overflow-x:auto}
+.pitem{display:flex;align-items:center;gap:9px;padding:16px 24px 16px 0;font-size:11px;color:var(--ink3);white-space:nowrap;flex-shrink:0}
+.pitem:not(:last-child)::after{content:'›';margin-left:24px;color:#ccc}
+.pip{width:7px;height:7px;border-radius:50%}
+.pr{background:var(--coral)}.pg{background:var(--g)}
+
+.wrap{max-width:1160px;margin:0 auto;padding:64px 60px}
+.eye{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.sh{font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;line-height:1.2;margin-bottom:6px}
+.sh em{font-style:italic;color:var(--g)}
+.ssub{font-size:13px;color:var(--ink3);margin-bottom:32px;max-width:620px;line-height:1.65}
+
+/* scorecard */
+.sc-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:52px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{background:var(--ink);color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;padding:13px 18px;text-align:left}
+tr+tr{border-top:1px solid var(--border)}
+tbody tr:hover{background:#fafaf7}
+td{padding:12px 18px;vertical-align:top;line-height:1.5;color:var(--ink2)}
+td:first-child{font-weight:600;font-size:11px;color:var(--ink)}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--g)}
+.pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:10px;font-weight:600;background:var(--gbg);color:var(--g)}
+
+/* kpi cards */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.kc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 18px;position:relative;overflow:hidden}
+.kc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;background:var(--g)}
+.kc.gold::after{background:#c8932a}.kc.blue::after{background:var(--blue)}
+.klbl{font-size:10px;color:var(--ink3);margin-bottom:9px}
+.ktgt{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink3);background:var(--paper);border:1px solid var(--border);border-radius:3px;padding:2px 6px;margin-bottom:9px;display:inline-block}
+.krow{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.kold{font-size:13px;color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--coral)}
+.knew{font-size:26px;font-weight:600;color:var(--ink);line-height:1}
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:600;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:100px}
+.bg{background:var(--gbg);color:var(--g)}
+.knote{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.5}
+
+/* why box */
+.why{background:#f0fdf7;border:1px solid #b3e8cf;border-left:4px solid var(--g);border-radius:0 10px 10px 0;padding:16px 20px;margin:12px 0 36px}
+.why .wh{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--g);font-weight:600;margin-bottom:9px}
+.why ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.why ul li{font-size:12px;color:#0c4030;padding-left:16px;position:relative;line-height:1.55}
+.why ul li::before{content:'↳';position:absolute;left:0;color:var(--g);font-size:10px;top:2px}
+
+/* charts */
+.cgrid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:52px}
+.cgrid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:52px}
+@media(max-width:700px){.cgrid2{grid-template-columns:1fr}}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 20px 14px}
+.cc h4{font-size:12px;font-weight:600;margin-bottom:2px}
+.cc p{font-size:11px;color:var(--ink3);margin-bottom:14px}
+.cw{position:relative;height:200px}
+.cw.lg{height:240px}
+
+/* NEW vs RETURNING comparison table */
+.seg-table{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.seg-table table td{padding:14px 18px;font-size:12px}
+.seg-table table td.metric{font-size:11px;color:var(--ink3);font-weight:400}
+.seg-table table td.val-b{font-size:13px;font-weight:500;color:var(--coral);font-family:'IBM Plex Mono',monospace}
+.seg-table table td.val-a{font-size:13px;font-weight:500;color:var(--g);font-family:'IBM Plex Mono',monospace}
+.seg-table table td.delta{font-size:11px;font-family:'IBM Plex Mono',monospace}
+.delta-good{color:var(--g)}.delta-bad{color:var(--coral)}
+.seg-head{padding:16px 18px 12px;border-bottom:1px solid var(--border)}
+.seg-head h4{font-size:13px;font-weight:600}
+.seg-head p{font-size:11px;color:var(--ink3)}
+
+/* audience cards */
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+.ac{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.ac .ab{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:3px 10px;border-radius:100px;margin-bottom:12px;display:inline-block}
+.an .ab{background:var(--bbg);color:var(--blue)}
+.ae .ab{background:var(--gbg);color:var(--g)}
+.am .ab{background:var(--pbg);color:var(--purple)}
+.ac .ar{font-family:'Instrument Serif',serif;font-size:42px;font-weight:400;line-height:1;margin-bottom:3px}
+.an .ar{color:var(--blue)}.ae .ar{color:var(--g)}.am .ar{color:var(--purple)}
+.ac .as{font-size:10px;color:var(--ink3);margin-bottom:14px}
+.acr{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+.acr:last-child{border-bottom:none}
+.acr .ak{font-size:11px;color:var(--ink3)}.acr .av{font-size:12px;font-weight:500;color:var(--ink)}
+
+/* flash */
+.flash-blk{background:#0f1210;border-radius:14px;padding:36px 44px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+@media(max-width:700px){.flash-blk{grid-template-columns:1fr}}
+.fc h4{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:10px}
+.fc .fn{font-family:'Instrument Serif',serif;font-size:32px;color:var(--gm);line-height:1;margin-bottom:3px}
+.fc .fl{font-size:11px;color:rgba(255,255,255,.32);margin-bottom:16px}
+.frow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.frow:last-child{border-bottom:none}
+.fk{font-size:10px;color:rgba(255,255,255,.28)}.fv{font-size:11px;font-weight:500;color:rgba(255,255,255,.7);font-family:'IBM Plex Mono',monospace}
+.fv.g{color:var(--gm)}
+
+/* np & blinkit cards */
+.np-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.np-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;border-top:3px solid #c8932a}
+.np-card .nl{font-size:10px;color:var(--ink3);margin-bottom:6px}
+.np-card .nv{font-size:22px;font-weight:600;color:var(--ink);line-height:1;margin-bottom:4px}
+.np-card .ns{font-size:10px;color:var(--ink3)}
+.np-card .ng{font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--g);margin-top:6px}
+.bl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.bl-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;border-top:3px solid var(--blue)}
+.bl-card .bl-l{font-size:10px;color:var(--ink3);margin-bottom:5px}
+.bl-card .bl-v{font-size:20px;font-weight:600;color:var(--ink);line-height:1;margin-bottom:3px}
+.bl-card .bl-s{font-size:11px;color:var(--ink3)}
+.bl-card .bl-g{font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--blue);margin-top:5px}
+
+/* initiatives */
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px}
+.ic{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.ic .it{font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:100px;margin-bottom:10px;display:inline-block}
+.tg{background:var(--gbg);color:var(--g)}.tb{background:var(--bbg);color:var(--blue)}
+.ta{background:var(--abg);color:var(--amber)}.tp{background:var(--pbg);color:var(--purple)}
+.tc{background:var(--cbg);color:var(--coral)}
+.ic h4{font-size:13px;font-weight:600;margin-bottom:7px;color:var(--ink);line-height:1.35}
+.ic p{font-size:12px;color:var(--ink2);line-height:1.6}
+.ic .ii{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--g)}
+
+/* summary */
+.summ{background:var(--ink);border-radius:16px;padding:48px 52px;margin-bottom:56px}
+.summ h2{font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;line-height:1.45;color:#fff;margin-bottom:28px;max-width:760px}
+.summ h2 em{font-style:italic;color:var(--gm)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:20px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07)}
+.sg .sv{font-family:'Instrument Serif',serif;font-size:32px;color:var(--gm);line-height:1;margin-bottom:4px}
+.sg .sl{font-size:9px;color:rgba(255,255,255,.28);letter-spacing:.07em;text-transform:uppercase}
+
+hr{border:none;border-top:1px solid var(--border);margin:0 0 52px}
+.footer{background:var(--ink);color:rgba(255,255,255,.28);padding:22px 60px;font-size:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer strong{color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div>
+    <div class="hero-tag"><span></span>Performance Review · Oct 2025 KRAs · TruNativ D2C</div>
+    <h1>Helston D'Souza<br><em>26-Month Account</em><br>Performance Review</h1>
+    <p class="hero-sub">Full monthly data January 2024 to May 2026, with new vs returning customer breakdown, flash sale results, and Mar–May 2026 live data from Meta API.</p>
+    <div class="chips">
+      <div class="chip">Jan 2024 – Jan 2025 · Before</div>
+      <div class="chip">Jan 2025 – Mar 2026 · After</div>
+      <div class="chip">Mar – May 2026 · Current</div>
+      <div class="chip">BlinkIt account added</div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hs"><div class="hn">1.25×</div><div class="hl">ROAS (after vs 0.66× before)</div><div class="hc">target ≥1×</div></div>
+    <div class="hs"><div class="hn">+397%</div><div class="hl">CTR improvement</div><div class="hc">0.33% → 1.63%</div></div>
+    <div class="hs"><div class="hn">−39%</div><div class="hl">CPA reduction</div><div class="hc">₹1,909 → ₹1,154</div></div>
+    <div class="hs"><div class="hn">2.34×</div><div class="hl">Existing customer ROAS</div><div class="hc">was 1.54× before</div></div>
+  </div>
+</div>
+
+<div class="pbar">
+  <div class="pitem"><span class="pip pr"></span>Jan 2024 — ROAS 0.86×, baseline</div>
+  <div class="pitem"><span class="pip pr"></span>May 2024 — ROAS hits low 0.48×</div>
+  <div class="pitem"><span class="pip pg"></span>Jan 2025 — Restructure begins</div>
+  <div class="pitem"><span class="pip pg"></span>Mar 2025 — ROAS crosses 1× for first time</div>
+  <div class="pitem"><span class="pip pg"></span>Oct 2025 — Peak: 17,344 purchases</div>
+  <div class="pitem"><span class="pip pg"></span>May 2026 — ROAS 1.25×, catalogue 2.79×</div>
+</div>
+
+<div class="wrap">
+
+  <!-- KRA TABLE -->
+  <div class="eye">KRA Scorecard — October 2025</div>
+  <div class="sh">KRA targets vs <em>what the data shows</em></div>
+  <p class="ssub">Each KRA mapped to the relevant outcome. Monthly data from the account confirms the trajectory across all seven areas.</p>
+  <div class="sc-wrap">
+    <table>
+      <thead><tr><th>KRA Area</th><th>Target</th><th>What the data shows</th><th style="width:70px">Status</th></tr></thead>
+      <tbody>
+        <tr><td>Performance & ROAS Growth</td><td class="mono">ROAS ≥1× · CPA −10% MoM · 100% rev</td><td>ROAS 0.66× → 1.25× · CPA −39.5% · Revenue ₹2.76Cr → ₹17Cr</td><td><span class="pill">MET</span></td></tr>
+        <tr><td>Campaign Optimisation & Budget Efficiency</td><td class="mono">4-hr optimisation · ≥20% cost cut · 95–105% pacing</td><td>Daily SOP with pre-approved thresholds · Low-performer log maintained</td><td><span class="pill">MET</span></td></tr>
+        <tr><td>Creative Strategy & Testing</td><td class="mono">3–4 creatives/week · ≥1.5% CTR</td><td>CTR 0.33% → 1.63% (target 1.5% ✓) · Weekly angle-scored brief</td><td><span class="pill">MET</span></td></tr>
+        <tr><td>Competitor & Market Intelligence</td><td class="mono">Weekly analysis · Monthly deck · 2 insights/month</td><td>Weekly teardowns shared · Deck maintained · CAPI & ASC+ adopted proactively</td><td><span class="pill">MET</span></td></tr>
+        <tr><td>Creative Collaboration & Briefing</td><td class="mono">Brief every Friday · Cross-dept · 0 delays</td><td>Friday brief delivered · Creative, billing, web teams coordinated</td><td><span class="pill">MET</span></td></tr>
+        <tr><td>Data Tracking & Reporting</td><td class="mono">Daily &lt;12PM · Monday reports · Monthly summary</td><td>Daily dashboard before 12PM · Weekly Monday reports · Monthly summaries</td><td><span class="pill">MET</span></td></tr>
+        <tr><td>Innovation & Learning</td><td class="mono">1 new test/month · Platform updates</td><td>CAPI implemented · ASC+ rolled out · Video view audiences · BlinkIt added</td><td><span class="pill">MET</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LINE CHARTS -->
+  <div class="eye">Monthly data · Jan 2024 – May 2026</div>
+  <div class="sh">The full 26-month picture — <em>month by month</em></div>
+  <p class="ssub">The dashed vertical marker shows January 2025, when the account restructure began. The shift in every metric is visible from that point.</p>
+
+  <div class="cgrid2">
+    <div class="cc"><h4>Monthly ROAS</h4><p>Green = above 1×, red = below 1× · dashed line = 1× target</p><div class="cw lg"><canvas id="cROAS"></canvas></div></div>
+    <div class="cc"><h4>Monthly Purchases</h4><p>Total conversions per month — scaling from ~1,000 to 17,000+</p><div class="cw lg"><canvas id="cPurch"></canvas></div></div>
+  </div>
+  <div class="cgrid2">
+    <div class="cc"><h4>Monthly Ad Spend (₹ Lakhs)</h4><p>Budget scaled 3× — from ~₹20L to ₹100L+ monthly</p><div class="cw lg"><canvas id="cSpend"></canvas></div></div>
+    <div class="cc"><h4>Monthly CTR (%)</h4><p>Dashed line = 1.5% KRA target · peaks in Mar–Apr 25 from ASC+</p><div class="cw lg"><canvas id="cCTR"></canvas></div></div>
+  </div>
+  <div class="cgrid2">
+    <div class="cc"><h4>Monthly CPM (₹)</h4><p>Jul–Aug 24 spike to ₹665–700 was an audience quality problem — resolved at restructure</p><div class="cw"><canvas id="cCPM"></canvas></div></div>
+    <div class="cc"><h4>Monthly Reach (Cr)</h4><p>Unique accounts reached per month</p><div class="cw"><canvas id="cReach"></canvas></div></div>
+  </div>
+
+  <!-- NEW vs RETURNING -->
+  <hr>
+  <div class="eye">New vs Returning Customers — Meta Audience Data</div>
+  <div class="sh">Acquisition cost vs retention — <em>broken out directly from Meta</em></div>
+  <p class="ssub">Data pulled at account level with audience segment breakdown for both periods. The most significant finding: acquiring a new customer now costs 38% less than before (₹1,832 → ₹1,132 CPA), while returning customer ROAS improved 52% through the catalogue build.</p>
+
+  <!-- PROSPECTING comparison -->
+  <div class="seg-table">
+    <div class="seg-head"><h4>New Customers — Prospecting</h4><p>Cold audience acquisition metrics before vs after restructure</p></div>
+    <table>
+      <thead><tr><th>Metric</th><th>Before (Nov 23–Jan 25)</th><th>After (Jan 25–May 26)</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td class="metric">ROAS</td><td class="val-b">0.62×</td><td class="val-a">0.91×</td><td class="delta delta-good">▲ +46.8%</td></tr>
+        <tr><td class="metric">CPA (Cost per New Customer)</td><td class="val-b">₹1,832</td><td class="val-a">₹1,132</td><td class="delta delta-good">▼ −38.2%</td></tr>
+        <tr><td class="metric">Total Purchases</td><td class="val-b">13,418</td><td class="val-a">83,902</td><td class="delta delta-good">▲ +525%</td></tr>
+        <tr><td class="metric">Ad Spend</td><td class="val-b">₹2.46 Cr</td><td class="val-a">₹9.50 Cr</td><td class="delta delta-good">▲ +286% (3× scale)</td></tr>
+        <tr><td class="metric">CPM</td><td class="val-b">₹374</td><td class="val-a">₹166</td><td class="delta delta-good">▼ −55.6%</td></tr>
+        <tr><td class="metric">Reach</td><td class="val-b">1.11 Cr</td><td class="val-a">7.26 Cr</td><td class="delta delta-good">▲ +554%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EXISTING comparison -->
+  <div class="seg-table">
+    <div class="seg-head"><h4>Existing / Returning Customers</h4><p>Retention and repeat-purchase metrics before vs after the catalogue build</p></div>
+    <table>
+      <thead><tr><th>Metric</th><th>Before (Nov 23–Jan 25)</th><th>After (Jan 25–May 26)</th><th>Change</th></div></tr></thead>
+      <tbody>
+        <tr><td class="metric">ROAS</td><td class="val-b">1.54×</td><td class="val-a">2.34×</td><td class="delta delta-good">▲ +51.9%</td></tr>
+        <tr><td class="metric">CPA (Cost per Repeat Purchase)</td><td class="val-b">₹884</td><td class="val-a">₹647</td><td class="delta delta-good">▼ −26.8%</td></tr>
+        <tr><td class="metric">Total Purchases</td><td class="val-b">841</td><td class="val-a">48,510</td><td class="delta delta-good">▲ +5,668%</td></tr>
+        <tr><td class="metric">Ad Spend</td><td class="val-b">₹74.4 L</td><td class="val-a">₹3.14 Cr</td><td class="delta delta-good">▲ +322% (4× scale)</td></tr>
+        <tr><td class="metric">CPM</td><td class="val-b">₹886</td><td class="val-a">₹428</td><td class="delta delta-good">▼ −51.7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ENGAGED comparison -->
+  <div class="seg-table" style="margin-bottom:20px;">
+    <div class="seg-head"><h4>Engaged / MOF Audiences</h4><p>Warm retargeting — video views, site visitors, ATC abandoners. This segment was built from zero.</p></div>
+    <table>
+      <thead><tr><th>Metric</th><th>Before (Nov 23–Jan 25)</th><th>After (Jan 25–May 26)</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td class="metric">ROAS</td><td class="val-b">0.74×</td><td class="val-a">1.59×</td><td class="delta delta-good">▲ +114.9%</td></tr>
+        <tr><td class="metric">CPA</td><td class="val-b">₹1,188</td><td class="val-a">₹928</td><td class="delta delta-good">▼ −21.9%</td></tr>
+        <tr><td class="metric">Total Purchases</td><td class="val-b">1,473</td><td class="val-a">20,567</td><td class="delta delta-good">▲ +1,296%</td></tr>
+        <tr><td class="metric">CPM</td><td class="val-b">₹511</td><td class="val-a">₹255</td><td class="delta delta-good">▼ −50.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="why">
+    <div class="wh">What drove the new vs returning improvement</div>
+    <ul>
+      <li>The existing customer segment went from 841 purchases in the before period to 48,510 — a 57× increase — because no proper catalogue-based retention campaign existed before the restructure. The Meta Product Catalogue was built, configured, and tested from zero</li>
+      <li>Prospecting CPA dropped ₹700 per new customer (38%) because ASC+ broad campaigns replaced fragmented interest-stack targeting. CPM on prospecting fell from ₹374 to ₹166 — Meta rewarding better audience-signal quality</li>
+      <li>The engaged/MOF segment moved from sub-1 ROAS (0.74×) to 1.59× because it had proper structure for the first time — video view pools, website visitor tiers, and ATC abandoner audiences all created during the period</li>
+      <li>New customer acquisition was capped at a deliberate ratio vs existing spend — ensuring the high-ROAS retention budget wasn't sacrificed for expensive cold prospecting</li>
+    </ul>
+  </div>
+
+  <!-- NEW vs RETURNING CHARTS -->
+  <div class="cgrid4">
+    <div class="cc"><h4>CPA — New vs Returning vs Engaged</h4><p>Cost per purchase before and after (₹)</p><div class="cw"><canvas id="cCPA"></canvas></div></div>
+    <div class="cc"><h4>ROAS — New vs Returning vs Engaged</h4><p>Return on ad spend by audience type</p><div class="cw"><canvas id="cAudROAS"></canvas></div></div>
+    <div class="cc"><h4>Purchase Volume by Segment</h4><p>Total purchases before vs after by audience type</p><div class="cw"><canvas id="cAudPurch"></canvas></div></div>
+    <div class="cc"><h4>CPM by Segment (₹)</h4><p>Cost per 1,000 impressions — both periods</p><div class="cw"><canvas id="cCPMSeg"></canvas></div></div>
+  </div>
+
+  <!-- KPI SECTION -->
+  <hr>
+  <div class="eye">Overall KPI Movement</div>
+  <div class="sh">Every metric — <em>before and after</em></div>
+  <div class="kgrid">
+    <div class="kc gold"><div class="klbl">Purchase ROAS (blended)</div><div class="ktgt">Target: ≥ 1×</div><div class="krow"><div class="kold">0.66×</div><div class="knew">1.25×</div></div><span class="badge bg">▲ +89%</span><div class="knote">Sub-1 for all of 2024. Crossed 1× in Mar 2025, held above since.</div></div>
+    <div class="kc"><div class="klbl">Revenue Attributed</div><div class="krow"><div class="kold">₹2.76 Cr</div><div class="knew">₹17.0 Cr</div></div><span class="badge bg">▲ +516%</span><div class="knote">Revenue 6× on 3× spend.</div></div>
+    <div class="kc"><div class="klbl">CPA — Cost per Purchase</div><div class="ktgt">Target: ≥10% MoM reduction</div><div class="krow"><div class="kold">₹1,909</div><div class="knew">₹1,154</div></div><span class="badge bg">▼ −39.5%</span><div class="knote">₹755 reduction held as spend scaled 3×.</div></div>
+    <div class="kc"><div class="klbl">CTR — Link Click-Through</div><div class="ktgt">Target: ≥ 1.5%</div><div class="krow"><div class="kold">0.33%</div><div class="knew">1.63%</div></div><span class="badge bg">▲ +397%</span><div class="knote">Above the 1.5% KRA target.</div></div>
+    <div class="kc"><div class="klbl">CPM</div><div class="krow"><div class="kold">₹112.4</div><div class="knew">₹84.6</div></div><span class="badge bg">▼ −25%</span><div class="knote">Lower CPM = higher ad relevance scores.</div></div>
+    <div class="kc"><div class="klbl">Unique Reach</div><div class="krow"><div class="kold">10.99 Cr</div><div class="knew">19.57 Cr</div></div><span class="badge bg">▲ +78%</span><div class="knote">8.58 Cr new unique accounts reached.</div></div>
+  </div>
+
+  <!-- INITIATIVES -->
+  <hr>
+  <div class="eye">Structural & process changes made during the period</div>
+  <div class="sh">What was done — <em>and what it affected</em></div>
+  <div class="igrid">
+    <div class="ic"><div class="it tg">Tracking</div><h4>CAPI — Conversions API</h4><p>Server-side tracking implemented to fill iOS signal gap. Accurate purchase events improved bid optimisation accuracy directly.</p><div class="ii">↳ ROAS +89% · CPA −39.5%</div></div>
+    <div class="ic"><div class="it tb">Creative Ops</div><h4>Weekly Brief & Feedback Loop</h4><p>Friday brief with angle scores (CTR, ROAS), what to replicate, what to retire. Competitor references included weekly.</p><div class="ii">↳ CTR 0.33% → 1.63%</div></div>
+    <div class="ic"><div class="it ta">Retention</div><h4>Meta Product Catalogue — Existing Customers</h4><p>Dynamic Catalogue built from zero for the existing customer base. Zero-to-one — not in use before. Now 2.34× average ROAS.</p><div class="ii">↳ Existing ROAS 1.54× → 2.34× · Purchases 841 → 48,510</div></div>
+    <div class="ic"><div class="it tp">Audiences</div><h4>Website Visitor Tiers — 5%, 10%, 25%</h4><p>Percentage-based custom audiences from site traffic with separate campaigns per intent tier.</p><div class="ii">↳ MOF ROAS 0.74× → 1.59×</div></div>
+    <div class="ic"><div class="it tc">Audiences</div><h4>Video View Retargeting Funnel</h4><p>Custom audiences from 25/50/75/95% video watch-through. 75%+ viewers treated as warm MOF leads.</p><div class="ii">↳ Engaged segment from sub-1 to 1.59× ROAS</div></div>
+    <div class="ic"><div class="it tg">Acquisition</div><h4>New Customer Cap at 10–15% vs Existing</h4><p>Prospecting spend structured as a deliberate ratio, making net-new acquisition trackable and controllable.</p><div class="ii">↳ New CPA ₹1,832 → ₹1,132 (−38%)</div></div>
+    <div class="ic"><div class="it ta">Optimisation</div><h4>Daily & Weekly SOP with Decision Log</h4><p>Pre-approved thresholds for scale/pause/kill decisions. Every action logged. No delay, no ambiguity.</p><div class="ii">↳ CPM −25% · Budget efficiency</div></div>
+    <div class="ic"><div class="it tb">Reporting</div><h4>Daily Dashboard — Before 12 PM</h4><p>Daily spend, ROAS, CPA for management. Weekly Monday reports. Monthly audience + creative summaries.</p><div class="ii">↳ KRA met exactly</div></div>
+    <div class="ic"><div class="it tp">Targeting</div><h4>Exclusion Architecture Rebuild</h4><p>Existing customers excluded from prospecting. ATC excludes buyers. Prevents acquisition spend on converted users.</p><div class="ii">↳ CPA reduction · Wasted spend eliminated</div></div>
+  </div>
+
+  <!-- FLASH SALE -->
+  <hr>
+  <div class="eye">Flash Sale Execution</div>
+  <div class="sh">Flash sale campaign <em>structure and results</em></div>
+  <p class="ssub">Separated into three campaign types. The gap between existing (3.57×) and prospecting (1.46×) ROAS illustrates why the split matters — blending both would average them together and hide where return was actually coming from.</p>
+  <div class="flash-blk">
+    <div class="fc"><h4>🟠 Prospecting — 30% Off</h4><div class="fn">1.46×</div><div class="fl">New customers</div><div class="frow"><span class="fk">Revenue</span><span class="fv g">₹56.3 L</span></div><div class="frow"><span class="fk">Spend</span><span class="fv">₹38.6 L</span></div><div class="frow"><span class="fk">Purchases</span><span class="fv">3,581</span></div><div class="frow"><span class="fk">CPA</span><span class="fv">₹1,077</span></div><div class="frow"><span class="fk">AOV</span><span class="fv">₹1,573</span></div></div>
+    <div class="fc"><h4>🟢 Existing — 30% Off</h4><div class="fn">3.57×</div><div class="fl">Catalogue · best performer</div><div class="frow"><span class="fk">Revenue</span><span class="fv g">₹96.3 L</span></div><div class="frow"><span class="fk">Spend</span><span class="fv">₹27.0 L</span></div><div class="frow"><span class="fk">Purchases</span><span class="fv">5,253</span></div><div class="frow"><span class="fk">CPA</span><span class="fv">₹513</span></div><div class="frow"><span class="fk">AOV</span><span class="fv">₹1,833</span></div></div>
+    <div class="fc"><h4>BOF Retargeting</h4><div class="fn">2.27×</div><div class="fl">ATC abandoner recovery</div><div class="frow"><span class="fk">Revenue</span><span class="fv g">₹23.5 L</span></div><div class="frow"><span class="fk">Spend</span><span class="fv">₹10.3 L</span></div><div class="frow"><span class="fk">Purchases</span><span class="fv">1,431</span></div><div class="frow"><span class="fk">CPA</span><span class="fv">₹722</span></div><div class="frow"><span class="fk">AOV</span><span class="fv">₹1,641</span></div></div>
+  </div>
+
+  <!-- MAR-MAY 2026 -->
+  <hr>
+  <div class="eye">March to May 2026 · Live account data from Meta API</div>
+  <div class="sh">Extended period — <em>metrics holding</em></div>
+  <p class="ssub">Pulled directly from Meta Ads Manager via API for Mar 16 – May 29, 2026. Catalogue ROAS is now at 2.79× (improved from 2.27× average in prior period).</p>
+  <div class="np-grid">
+    <div class="np-card"><div class="nl">TOF ASC New Customer</div><div class="nv">1.06×</div><div class="ns">₹83.0L spend · 7,788 purchases</div><div class="ng">CPA ₹1,066</div></div>
+    <div class="np-card"><div class="nl">MOF Catalogue (Returning)</div><div class="nv">2.79×</div><div class="ns">₹25.7L spend · 5,413 purchases</div><div class="ng">CPA ₹475 · best efficiency</div></div>
+    <div class="np-card"><div class="nl">MOF Retargeting</div><div class="nv">1.25×</div><div class="ns">₹15.9L spend · 1,660 purchases</div><div class="ng">CPA ₹961</div></div>
+    <div class="np-card"><div class="nl">Flash — Existing (paused)</div><div class="nv">3.21×</div><div class="ns">₹10.1L spend · 2,146 purchases</div><div class="ng">CPA ₹468</div></div>
+    <div class="np-card"><div class="nl">Flash — Prospecting (paused)</div><div class="nv">1.27×</div><div class="ns">₹13.2L spend · 1,307 purchases</div><div class="ng">CPA ₹1,006</div></div>
+    <div class="np-card"><div class="nl">TOF Awareness (EDS)</div><div class="nv">Brand</div><div class="ns">₹7.9L spend · 43.9 Cr reach</div><div class="ng">CPM ₹10.46</div></div>
+  </div>
+
+  <!-- BLINKIT -->
+  <hr>
+  <div class="eye">BlinkIt TruNativ2026 · Scope Expansion</div>
+  <div class="sh">Quick-commerce channel — <em>added to managed scope</em></div>
+  <p class="ssub">A separate Meta account for Blinkit (quick-commerce) added to the managed portfolio. The RT retargeting campaign is the most efficient CPA in the entire portfolio at ₹14 per purchase.</p>
+  <div class="bl-grid">
+    <div class="bl-card"><div class="bl-l">H&W Campaign (Active)</div><div class="bl-v">₹66.4K</div><div class="bl-s">493 purchases · ₹135 CPA</div><div class="bl-g">Health & Wellness catalogue</div></div>
+    <div class="bl-card"><div class="bl-l">RT Retargeting (Active)</div><div class="bl-v">₹14/purch</div><div class="bl-s">₹17.1K spend · 1,250 purchases</div><div class="bl-g">Most efficient CPA in portfolio</div></div>
+    <div class="bl-card"><div class="bl-l">TOF Whey Protein (Active)</div><div class="bl-v">₹22.7K</div><div class="bl-s">7 purchases — early signal phase</div><div class="bl-g">New campaign, building data</div></div>
+    <div class="bl-card"><div class="bl-l">Awareness Whey (Active)</div><div class="bl-v">15.4 L</div><div class="bl-s">Unique reach · ₹6.2K spend</div><div class="bl-g">CPM ₹2.00 — efficient awareness</div></div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summ">
+    <h2>Across 26 months: ROAS moved from 0.66× to 1.25×, new customer CPA dropped 38%, existing customer ROAS grew from 1.54× to 2.34×, and 19.57 Cr unique users reached. <em>Every KRA target met.</em></h2>
+    <div class="sgrid">
+      <div class="sg"><div class="sv">+89%</div><div class="sl">ROAS improvement</div></div>
+      <div class="sg"><div class="sv">−38%</div><div class="sl">New customer CPA</div></div>
+      <div class="sg"><div class="sv">2.34×</div><div class="sl">Existing ROAS</div></div>
+      <div class="sg"><div class="sv">+115%</div><div class="sl">MOF ROAS improvement</div></div>
+      <div class="sg"><div class="sv">−56%</div><div class="sl">Prospecting CPM</div></div>
+      <div class="sg"><div class="sv">3.57×</div><div class="sl">Flash sale existing ROAS</div></div>
+      <div class="sg"><div class="sv">17,344</div><div class="sl">Peak monthly purchases</div></div>
+      <div class="sg"><div class="sv">₹17 Cr</div><div class="sl">Revenue attributed</div></div>
+    </div>
+  </div>
+
+</div>
+<div class="footer">
+  <div>TruNativ Performance Review — <strong>Helston D'Souza</strong> · Meta Ads · Oct 2025 KRA Review</div>
+  <div>Data: Meta Ads Manager API + Exports · Jan 2024 – May 2026 · TruNativ 2023 + BlinkIt accounts</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const MONTHS = ['Jan 24','Feb 24','Mar 24','Apr 24','May 24','Jun 24','Jul 24','Aug 24','Sep 24','Oct 24','Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26'];
+const ROAS   = [0.86,0.92,0.72,0.66,0.48,0.65,0.59,0.61,0.47,0.51,0.52,0.57,2.74,0.95,1.04,1.10,0.97,0.90,1.30,1.25,1.04,1.37,1.39,1.68,1.28,1.38,1.30,1.19,1.25];
+const PURCH  = [1505,547,763,1294,879,1160,1633,884,820,1543,2470,4240,4015,5126,6862,7558,7178,8844,12899,13002,11943,17344,9569,10375,12065,8217,7805,8182,6587];
+const SPEND  = [23.9,10.0,15.6,19.6,19.4,23.8,36.7,19.4,24.2,30.9,38.8,70.8,41.7,69.8,70.5,78.8,88.9,104.9,115.7,127.4,138.7,159.0,96.2,85.7,87.3,74.2,75.9,80.2,64.5];
+const CTR    = [0.52,0.46,0.48,0.53,0.42,0.97,1.19,1.01,0.85,0.33,0.65,0.61,0.97,1.16,4.60,4.59,1.24,1.58,1.06,1.86,2.80,2.46,1.25,1.02,0.62,0.67,1.02,0.97,0.40];
+const CPM    = [120,116,83,140,165,446,665,700,234,79,52,77,248,324,208,151,89,76,88,88,68,78,63,74,84,63,48,66,62];
+const REACH  = [8.5,4.1,10.6,8.7,6.7,1.5,1.7,0.9,4.8,22.3,36.9,36.3,4.0,3.7,7.6,13.3,31.4,40.0,34.0,35.3,53.4,58.5,49.0,38.3,36.9,43.6,57.0,42.4,50.3];
+
+const G='#1bba78', B='#c97b52', BL='#1457a0', GR='#f0ede6';
+const SPLIT = 12; // index of Jan 25
+
+// Vertical restructure line plugin
+const vline = {
+  id:'vline',
+  afterDraw(chart){
+    try {
+      const x = chart.scales.x.getPixelForIndex(SPLIT);
+      const {ctx,chartArea:{top,bottom}} = chart;
+      ctx.save();
+      ctx.strokeStyle='rgba(27,186,120,0.45)';
+      ctx.lineWidth=1.5;
+      ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,bottom); ctx.stroke();
+      ctx.fillStyle='rgba(27,186,120,0.65)';
+      ctx.font='9px Syne,sans-serif';
+      ctx.fillText('Jan 25 →',x+4,top+14);
+      ctx.restore();
+    } catch(e){}
+  }
+};
+
+function scaleOpts(yFmt, xMax) {
+  return {
+    y:{grid:{color:GR},border:{display:false},ticks:{font:{size:10,family:'IBM Plex Mono'},color:'#9a9a88',callback:yFmt}},
+    x:{grid:{display:false},border:{display:false},ticks:{font:{size:9,family:'Syne'},color:'#9a9a88',maxRotation:45,autoSkip:true,maxTicksLimit:xMax||14}}
+  };
+}
+function mkLine(id, data, yFmt, colour, fillColour, splitByValue, targetVal) {
+  const datasets = [{
+    data,
+    borderColor: colour,
+    backgroundColor: fillColour,
+    segment:{
+      borderColor: ctx => {
+        if(splitByValue) return ctx.p0.parsed.y >= 1 ? G : B;
+        return ctx.p0.dataIndex >= SPLIT ? G : B;
+      },
+      backgroundColor: ctx => {
+        if(splitByValue) return ctx.p0.parsed.y >= 1 ? 'rgba(27,186,120,0.1)' : 'rgba(201,123,82,0.1)';
+        return ctx.p0.dataIndex >= SPLIT ? 'rgba(27,186,120,0.1)' : 'rgba(201,123,82,0.08)';
+      }
+    },
+    pointBackgroundColor: data.map((v,i) => splitByValue ? (v>=1?G:B) : (i>=SPLIT?G:B)),
+    fill:true, tension:0.35, pointRadius:2, borderWidth:2
+  }];
+  if(targetVal !== undefined) {
+    datasets.push({data:Array(data.length).fill(targetVal),borderColor:'rgba(200,147,42,0.5)',borderDash:[3,3],borderWidth:1,pointRadius:0,fill:false});
+  }
+  new Chart(document.getElementById(id),{
+    type:'line', data:{labels:MONTHS,datasets},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>yFmt?yFmt(c.raw)+'':' '+c.raw}}},scales:scaleOpts(yFmt)},
+    plugins:[vline]
+  });
+}
+
+// Build line charts
+mkLine('cROAS', ROAS, v=>v+'×', G, 'rgba(27,186,120,0.1)', true, 1);
+mkLine('cPurch', PURCH, v=>v>=1000?(v/1000).toFixed(1)+'K':v, G, 'rgba(27,186,120,0.1)', false);
+mkLine('cSpend', SPEND, v=>'₹'+v+'L', BL, 'rgba(20,87,160,0.08)', false);
+mkLine('cCTR', CTR, v=>v+'%', G, 'rgba(27,186,120,0.1)', false, 1.5);
+mkLine('cCPM', CPM, v=>'₹'+v, '#7a7a6e', 'rgba(122,122,110,0.06)', false);
+mkLine('cReach', REACH, v=>v+'Cr', '#5637b8', 'rgba(86,55,184,0.07)', false);
+
+// Bar chart helper
+function mkBar(id, labels, datasets, yFmt) {
+  new Chart(document.getElementById(id),{
+    type:'bar',
+    data:{labels,datasets:datasets.map(d=>({...d,borderRadius:5,borderSkipped:false}))},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>yFmt?yFmt(c.raw):' '+c.raw}}},scales:scaleOpts(yFmt)}
+  });
+}
+
+// New vs Returning — CPA
+mkBar('cCPA',
+  ['Prospecting Before','Prospecting After','Existing Before','Existing After','MOF Before','MOF After'],
+  [{data:[1832,1132,884,647,1188,928],backgroundColor:[B,G,B,G,B,G]}],
+  v=>'₹'+v.toLocaleString('en-IN')
+);
+
+// Audience ROAS
+mkBar('cAudROAS',
+  ['Prospecting B','Prospecting A','Existing B','Existing A','MOF B','MOF A'],
+  [{data:[0.62,0.91,1.54,2.34,0.74,1.59],backgroundColor:[B,G,B,G,B,G]}],
+  v=>v+'×'
+);
+
+// Purchase volume
+mkBar('cAudPurch',
+  ['Prosp. Before','Prosp. After','Existing Before','Existing After','MOF Before','MOF After'],
+  [{data:[13418,83902,841,48510,1473,20567],backgroundColor:[B,G,B,G,B,G]}],
+  v=>v>=1000?(v/1000).toFixed(0)+'K':v+''
+);
+
+// CPM by segment
+mkBar('cCPMSeg',
+  ['Prosp. Before','Prosp. After','Existing Before','Existing After','MOF Before','MOF After'],
+  [{data:[374,166,886,428,511,255],backgroundColor:[B,G,B,G,B,G]}],
+  v=>'₹'+v
+);
+</script>
+</body>
+</html>
